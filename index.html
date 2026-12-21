@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>名偵探小貓</title><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="error" role="alert" hidden></div>
+<header id="hud" aria-label="任務狀態">
+ <div class="eyebrow" id="chapter">DETECTIVE CAT</div><h1 id="caseTitle">偵探事務所</h1>
+ <div class="status"><span id="hearts">♥ ♥ ♥</span><strong id="timer">探索中</strong></div>
+ <div class="meter"><i id="progressBar"></i></div><div id="stats"></div><p id="near">前往偵探事務所</p>
+</header>
+<aside id="side">
+ <div id="map"><canvas id="mapCanvas" width="180" height="180"></canvas><span>城市地圖</span><div class="map-legend"><i></i>公園 <i></i>露台</div></div>
+ <div id="cameraControls" aria-label="視角控制"><button id="camLeft" title="向左旋轉 (J)" aria-label="向左旋轉">↶</button><button id="camReset" title="恢復預設視角 (R)">重置視角</button><button id="camRight" title="向右旋轉 (L)" aria-label="向右旋轉">↷</button></div>
+ <button id="audio" class="tool">音效 ON</button>
+ <button id="notebook" class="tool">案件手帳 <kbd>B</kbd></button>
+ <button id="lifeJournal" class="tool">城市生活 <span>收藏</span></button>
+ <button id="help" class="tool">聯絡偵探 <span id="hintCount">2</span></button>
+ <button id="resetGame" class="tool reset-tool" hidden>重新開始 <span>↻</span></button>
+</aside>
+<div id="hint">WASD / 方向鍵 · 拖曳 360° 視角 · 滾輪縮放 · E 互動</div>
+<div id="pad"><span></span><button data-k="w" aria-label="向前">↑</button><span></span><button data-k="a" aria-label="向左">←</button><button data-k="s" aria-label="向後">↓</button><button data-k="d" aria-label="向右">→</button></div>
+<button id="interact">調查 <kbd>E</kbd></button>
+<button id="objectTip" hidden>調查物品 <kbd>E</kbd></button>
+<div id="toast" hidden role="status"></div>
+<section id="dialog" role="dialog" aria-modal="true" hidden><div class="dialog-shell">
+ <div id="portrait" hidden></div><div class="dialog-main"><div class="dialog-top"><div id="dialogLabel" class="eyebrow">案件紀錄</div><button id="dialogReset" class="reset-small">重新開始</button></div>
+ <h2 id="speaker"></h2><p id="line"></p><div id="evidencePreview" hidden></div>
+ <div id="actions"></div><div id="dialogTools" hidden><button id="quizNotebook">查看證據</button><button id="quizHint">請求提示</button></div></div>
+ </div></section>
+<section id="journal" role="dialog" aria-modal="true" hidden><div class="journal-shell"><header><div><div class="eyebrow">CASE ARCHIVE</div><h2>偵探手帳</h2></div><div class="journal-tools"><button id="journalReset">重新開始</button><button id="journalClose">關閉 ×</button></div></header><nav id="journalTabs"></nav><div id="journalContent"></div></div></section>
+<div id="start"><div class="start-shell"><div class="eyebrow">DETECTIVE CAT</div><h1>名偵探<br>小貓<span>。</span></h1><p>每一個謊言，都會留下線索。</p><button id="play" disabled>載入城市中…</button><div class="start-note">3D 反詐騙情境學習遊戲<br>每次開啟皆從頭開始</div></div></div>
+<div id="fade" aria-hidden="true"></div>
+<script>window.addEventListener('pageshow',e=>{if(e.persisted)window.location.reload()});window.addEventListener('error',e=>{if(!e.message)return;const box=document.getElementById('error');box.textContent='遊戲載入發生問題：'+e.message+'。請確認網路連線，並使用 Live Server 開啟。';box.hidden=false;});window.addEventListener('unhandledrejection',e=>{const box=document.getElementById('error');box.textContent='遊戲載入失敗：'+e.reason+'。請確認網路與 Live Server。';box.hidden=false;});</script>
+<script type="module" src="./main.js" onerror="document.getElementById('error').hidden=false; document.getElementById('error').textContent='3D 程式無法載入，請確認網路及 Live Server。'"></script>
+</body></html>
